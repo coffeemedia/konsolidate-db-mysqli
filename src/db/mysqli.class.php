@@ -187,10 +187,10 @@ class KContribDB_DBMySQLi extends KContribDB_DB
      * @var method
      * @note    if argument 'commit' is true, 'COMMIT' is sent, 'ROLLBACK' otherwise
      */
-    public function endTransaction(bool $success = true): bool
+    public function endTransaction(string $success = '1'): bool
     {
         if ($this->transaction) {
-            $result = $this->query($success ? 'COMMIT' : 'ROLLBACK');
+            $result = $this->query((bool) $success ? 'COMMIT' : 'ROLLBACK');
             if (is_object($result) && $result->errno <= 0) {
                 $this->transaction = false;
 
