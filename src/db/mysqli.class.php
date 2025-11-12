@@ -208,7 +208,7 @@ class KContribDB_DBMySQLi extends KContribDB_DB
      */
     public function commitTransaction(): bool
     {
-        return $this->endTransaction(true);
+        return $this->endTransaction('1');
     }
 
     /**
@@ -218,7 +218,7 @@ class KContribDB_DBMySQLi extends KContribDB_DB
      */
     public function rollbackTransaction(): bool
     {
-        return $this->endTransaction(false);
+        return $this->endTransaction('');
     }
 
     /**
